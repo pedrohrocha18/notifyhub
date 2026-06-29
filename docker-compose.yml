@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: notifyhub-auth-postgres
+    environment:
+      POSTGRES_DB: notifyhub_auth
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: 12345
+    ports:
+      - "5432:5432"
+    volumes:
+      - notifyhub_auth_data:/var/lib/postgresql/data
+
+volumes:
+  notifyhub_auth_data:
